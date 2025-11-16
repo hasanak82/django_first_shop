@@ -1,0 +1,29 @@
+version: 3.9
+
+services:
+  db:
+    countainer_name: db 
+     image: postgres:15-alpine
+
+    volumes:
+      ./postgres/deta:/var/lib/postgresql/data
+    
+    environment:
+      POSTGRES_DB: POSTGRES
+      POSTGRES_USER: POSTGRES
+      POSTGRES_PASSWORD: POSTGRES
+
+    restart: always
+  
+  backend:
+    container-name: backend
+    
+    build: 
+      contex: .
+      dockerfile: dockerfiles/dev/django/dockerfile
+    volumes:
+      - ./core/:/user/src/app
+    enviroment:
+      - DEBUG= True
+      
+
